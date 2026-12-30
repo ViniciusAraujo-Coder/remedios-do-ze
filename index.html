@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Remédios do Zé</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cronograma de remédios do Zé, dia a dia.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffd93b">
+<meta name="apple-mobile-web-app-title" content="Zé">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="css/estilo.css">
+<script defer src="js/dados.js"></script>
+<script defer src="js/armazenamento.js"></script>
+<script defer src="js/sincronizar.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header class="topo"><div class="centro">
+  <div class="t">
+    <h1>Remédios do Zé</h1>
+    <p class="prox">Próximo horário<b id="prox-hora">…</b><span id="prox-lista"></span></p>
+    <a id="sinc" href="#ajustes">Só neste aparelho. Conectar</a>
+  </div>
+  <img src="icones/calopsita.svg" alt="Desenho de uma calopsita cinza de cabeça amarela" width="300" height="260">
+</div></header>
+
+<nav aria-label="Telas"><div>
+  <a href="#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5M8.5 15l2.5 2.5 4.5-4.5"/></svg>Dias</a>
+  <a href="#andamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6M12 21V9M19 21V3"/></svg>Andamento</a>
+  <a href="#cuidados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 3 12 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 12 19 16 12 21z"/></svg>Cuidados</a>
+  <a href="#ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Ajustes</a>
+</div></nav>
+
+<main class="centro">
+<section id="tela-hoje">
+  <div class="semana"><button class="b vazado seta" id="antes" aria-label="Semana anterior">‹</button><h2 id="semana"></h2><button class="b vazado seta" id="depois" aria-label="Próxima semana">›</button></div>
+  <div id="dias"></div>
+  <div class="dia"><h2 id="titulo-dia"></h2><button class="b vazado" id="ir-hoje">Ir para hoje</button></div>
+  <p id="aviso" role="status"></p>
+  <div id="horarios"></div>
+  <p>Esqueceu uma dose? Não dê em dobro. Pergunte à clínica como seguir.</p>
+</section>
+
+<section id="tela-andamento" hidden>
+  <h2>Quanto falta de cada um</h2>
+  <div id="barras" class="duas"></div>
+</section>
+
+<section id="tela-cuidados" hidden>
+  <h2>Cuidados com o Zé</h2>
+  <p class="destaque"><b>Confira o frasco da dipirona: tem que ser 50 mg/ml.</b> A de gotas costuma ser 500 mg/ml, 10 vezes mais forte.</p>
+  <div class="duas">
+    <div><h3>Ao dar os remédios</h3>
+      <ul><li>0,02 ml e 0,04 ml são quantidades minúsculas. Use uma seringa de 1 ml com marcação de 0,01 ml, sem agulha.</li>
+      <li>Respirando com esforço, de bico aberto, balançando a cauda ou muito abatido? Procure atendimento veterinário na hora.</li></ul>
+      <h3>Clínica</h3>
+      <p>Gaia Clínica Veterinária<br><b>WhatsApp (11) 94455-4273</b><br>Segunda a sábado, das 8h às 22h</p></div>
+    <div><h3>Confirmar com a clínica</h3>
+      <ul><li>O carvão e o Metamucil podem ficar 2 horas depois dos outros? A receita não diz; esse intervalo foi uma sugestão.</li>
+      <li>A inalação é além dos outros remédios? As receitas são de dias diferentes.</li>
+      <li>Hepapet e Avitrim vão juntos no mesmo bebedouro?</li>
+      <li>Qual é o tamanho da colher rasa do Lactobac?</li>
+      <li>Como posicionar o Zé na inalação, e o que fazer se sobrar soro?</li></ul></div>
+  </div>
+</section>
+
+<section id="tela-ajustes" hidden>
+  <h2>Ajustes</h2>
+  <div class="duas">
+    <div><h3>Celular e computador iguais</h3>
+      <p class="estado" id="s-texto" role="status"></p>
+      <form id="s-form">
+        <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Remedios%20do%20Ze" target="_blank" rel="noopener">Crie uma chave no GitHub</a>. Deixe marcada só a permissão <b>gist</b> e escolha validade de 90 dias.</li>
+        <li>Copie a chave e cole aqui.</li><li>Faça o mesmo no outro aparelho, com a mesma chave.</li></ol>
+        <label>Chave do GitHub<input type="password" id="s-chave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…"></label>
+        <button class="b">Conectar</button>
+      </form>
+      <div class="botoes"><button class="b vazado" id="s-sair" hidden>Desconectar este aparelho</button></div>
+      <p>A chave fica guardada só neste navegador. Não conecte em aparelhos de outras pessoas nem coloque a chave nos arquivos do site.</p>
+    </div>
+    <div><h3>Horário de início</h3>
+      <p>Todas as datas se ajustam. O que já foi marcado continua marcado.</p>
+      <form id="f">
+        <label>1ª dose dos remédios<input type="datetime-local" id="f-med" required></label>
+        <label>1ª inalação<input type="datetime-local" id="f-ina" required></label>
+        <label>Carvão e Metamucil<select id="f-sep"><option value="0">Junto com os outros</option><option value="1">1 hora depois</option><option value="2">2 horas depois</option><option value="3">3 horas depois</option><option value="4">4 horas depois</option></select></label>
+        <button class="b" id="f-ok">Salvar horários</button>
+      </form><p class="estado" id="f-msg" role="status"></p>
+    </div>
+    <div><h3>Backup</h3>
+      <p>Uma cópia das marcações em arquivo, para guardar.</p>
+      <div class="botoes"><button class="b" id="b-baixar">Baixar backup</button><button class="b vazado" id="b-abrir">Restaurar backup</button></div>
+      <input type="file" id="b-arquivo" accept=".json,application/json" hidden aria-label="Arquivo de backup"><p class="estado" id="b-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+<noscript>Este site precisa de JavaScript para funcionar.</noscript>
+</body>
+</html>
